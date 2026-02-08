@@ -91,14 +91,28 @@
             <div class="journal-page">
                 <h2>Day ${i} 🌍</h2>
                 <textarea placeholder="Write your beautiful memories here..."></textarea>
+                
                 <div class="photo-box">
                     📸 Add a photo:<br>
-                    <input type="file" accept="image/*">
+                    <input type="file" accept="image/*" onchange="previewImage(event, ${i})">
+                    <br>
+                    <img id="preview-${i}" style="margin-top:10px; max-width:100%; border-radius:10px; display:none;">
                 </div>
             </div>
         `);
     }
+
+    function previewImage(event, id) {
+        const reader = new FileReader();
+        reader.onload = function(){
+            const img = document.getElementById('preview-' + id);
+            img.src = reader.result;
+            img.style.display = "block";
+        }
+        reader.readAsDataURL(event.target.files[0]);
+    }
 </script>
+
 
 <footer>
     Made with love ❤️
@@ -106,4 +120,5 @@
 
 </body>
 </html>
+
 
